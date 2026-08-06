@@ -38,6 +38,9 @@ Human-readable test case docs (IDs, steps, expected results, automation links) l
 ```text
 .
 ├── .cursor/mcp.json          # Playwright MCP server config for Cursor
+├── .cursor/rules/            # Cursor always-on rule (points to AGENTS.md)
+├── AGENTS.md                 # Shared agent brief (Cursor, Claude, etc.)
+├── CLAUDE.md                 # Claude Code entrypoint → AGENTS.md
 ├── .env                      # Demo credentials (committed on purpose — see below)
 ├── .env.example              # Template for local/CI setup
 ├── api/

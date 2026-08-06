@@ -1,0 +1,10 @@
+---
+description: Contexto permanente do framework Playwright UI/API (RealWorld)
+alwaysApply: true
+---
+
+# Playwright MCP UI & API
+
+Before changing this repo, read and follow the shared brief in **`AGENTS.md`** (root). Claude Code uses **`CLAUDE.md`**, which points to the same file.
+
+Keep Cursor-specific extras here only when needed; do not duplicate long instructions—update `AGENTS.md` instead.
