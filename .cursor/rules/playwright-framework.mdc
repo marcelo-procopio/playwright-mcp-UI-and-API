@@ -1,5 +1,5 @@
 ---
-description: Contexto permanente do framework Playwright UI/API (RealWorld)
+description: Persistent context for the Playwright UI/API RealWorld framework
 alwaysApply: true
 ---
 
