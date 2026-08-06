@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Playwright artifacts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.playwright-mcp/
+
+# Build / IDE
+dist/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo

@@ -1,0 +1,38 @@
+{
+  "name": "playwright-mcp-ui-and-api",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript UI and API test framework for RealWorld (Conduit) with Playwright MCP support",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test specs/ui",
+    "test:api": "playwright test specs/api",
+    "test:positive": "playwright test --grep @positive",
+    "test:negative": "playwright test --grep @negative",
+    "test:edge": "playwright test --grep @edge",
+    "test:performance": "playwright test --grep @performance",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "mcp:inspect": "npx @playwright/mcp@latest",
+    "lint:types": "tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "api-testing",
+    "ui-testing",
+    "pom",
+    "realworld",
+    "mcp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.47",
+    "@playwright/test": "^1.54.2",
+    "@types/node": "^24.2.0",
+    "dotenv": "^17.2.1",
+    "typescript": "^5.9.2"
+  }
+}
