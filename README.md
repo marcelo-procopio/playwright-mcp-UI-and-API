@@ -19,6 +19,8 @@ Official API docs: [RealWorld endpoints](https://docs.realworld.show/specificati
 | Negative | `@negative` | Bad credentials, missing auth, empty fields |
 | Edge | `@edge` | Long titles, empty feeds, pagination, mocks |
 | Performance | `@performance` | Home load & API latency budgets |
+| E2E | `@e2e` | Multi-step user journeys across pages |
+| Intercept | `@intercept` | Forced 401/404/500, delays, aborts, mocked bodies |
 | UI | `@ui` | Browser flows via POM |
 | API | `@api` | REST checks via `APIRequestContext` |
 
@@ -26,6 +28,8 @@ Mock data lives in `data/mocks/` and is used for:
 
 - Route interception (`page.route`) UI isolation tests
 - Negative / edge payloads for API requests
+
+Human-readable test case docs (IDs, steps, expected results, automation links) live in [`docs/test-cases/`](./docs/test-cases/README.md).
 
 ---
 
@@ -37,45 +41,33 @@ Mock data lives in `data/mocks/` and is used for:
 ├── .env                      # Demo credentials (committed on purpose — see below)
 ├── .env.example              # Template for local/CI setup
 ├── api/
-│   ├── clients/ApiClient.ts  # Typed RealWorld API client
+│   ├── ApiClient.ts          # Typed RealWorld API client
 │   └── types.ts
 ├── data/mocks/               # Shared mock payloads & performance budgets
+├── docs/test-cases/          # Markdown test-case catalog (TestRail-style)
 ├── fixtures/testFixtures.ts  # Playwright fixtures (pages + API)
 ├── helpers/                  # env + utilities
-├── pages/                    # Page Object Model (one folder per page)
-│   ├── article/
-│   ├── base/
-│   ├── editor/
-│   ├── home/
-│   ├── login/
-│   ├── profile/
-│   ├── register/
-│   └── settings/
+├── pages/                    # Page Object Model
+│   ├── ArticlePage.ts
+│   ├── BasePage.ts
+│   ├── EditorPage.ts
+│   ├── HomePage.ts
+│   ├── LoginPage.ts
+│   ├── ProfilePage.ts
+│   ├── RegisterPage.ts
+│   └── SettingsPage.ts
 ├── specs/                    # Tests (separated by UI vs API)
 │   ├── api/
-│   │   ├── articles/
-│   │   ├── auth/
-│   │   ├── performance/
-│   │   ├── profiles/
-│   │   └── tags/
 │   └── ui/
-│       ├── article/
-│       ├── home/
-│       ├── login/
-│       ├── performance/
-│       └── register/
 ├── package.json
 ├── playwright.config.ts
 └── tsconfig.json
 ```
 
-### POM convention
+### Conventions
 
-Each UI page has its own folder under `pages/<pageName>/` with a `*Page.ts` class.
-Specs under `specs/ui/<pageName>/` consume those objects through fixtures — they never embed raw selectors.
-
-### Specs convention
-
+- Page objects live flat under `pages/` and expose locators/actions only.
+- Specs live flat under `specs/ui/` and `specs/api/` and consume fixtures — they never embed raw selectors.
 - `specs/ui/**` → Chromium UI project (`ui-chromium`)
 - `specs/api/**` → API project (`api`, no browser)
 
@@ -141,10 +133,16 @@ npm run test:negative
 npm run test:edge
 npm run test:performance
 
-# Debug / headed / report
+# E2E journeys / route intercepts
+npm run test:e2e
+npm run test:intercept
+
+# Debug / headed / report / tooling
 npm run test:headed
 npm run test:debug
 npm run test:report
+npm run mcp:inspect
+npm run lint:types
 ```
 
 HTML report is written to `playwright-report/`.
@@ -175,11 +173,7 @@ Suggested workflow:
 3. Add regression coverage under `specs/ui` and `specs/api`.
 4. Use mocks in `data/mocks` when you need deterministic UI without live backend data.
 
-You can also launch MCP manually:
-
-```bash
-npm run mcp:inspect
-```
+You can also launch MCP manually with `npm run mcp:inspect`.
 
 ---
 
@@ -187,46 +181,21 @@ npm run mcp:inspect
 
 ### API client
 
-`api/clients/ApiClient.ts` wraps RealWorld endpoints (`/users`, `/articles`, `/tags`, `/profiles`, …) with typed helpers and auth headers (`Authorization: Token <jwt>`).
+`api/ApiClient.ts` wraps RealWorld endpoints (`/users`, `/articles`, `/tags`, `/profiles`, …) with typed helpers and auth headers (`Authorization: Token <jwt>`).
 
 ### Fixtures
 
-`fixtures/testFixtures.ts` injects page objects, an `ApiClient`, and an `authToken` obtained by logging in with `.env` credentials — so authenticated API/UI tests stay concise.
+`fixtures/testFixtures.ts` injects page objects, an `ApiClient`, and an `authToken` obtained by registering a fresh user per test — so authenticated API/UI tests stay concise and avoid demo-API session clashes.
 
 ### Performance budgets
 
 Budgets are defined in `data/mocks/index.ts` (`performanceBudgets`) and asserted in:
 
-- `specs/ui/performance/performance.spec.ts`
-- `specs/api/performance/performance.spec.ts`
+- `specs/ui/performance.spec.ts`
+- `specs/api/performance.spec.ts`
 
 Adjust thresholds if the public demo is slow from your network.
 
 ### Demo API limitations
 
 The public RealWorld API isolates sessions: logged-out users mostly see demo accounts; logged-in users see their own content plus demo content. See [API limitations](https://docs.realworld.show/specifications/frontend/api/).
-
----
-
-## Scripts reference
-
-| Script | Description |
-|--------|-------------|
-| `npm test` | Run all specs |
-| `npm run test:ui` | UI specs only |
-| `npm run test:api` | API specs only |
-| `npm run test:positive` | `@positive` |
-| `npm run test:negative` | `@negative` |
-| `npm run test:edge` | `@edge` |
-| `npm run test:performance` | `@performance` |
-| `npm run test:headed` | Headed browser |
-| `npm run test:debug` | Playwright Inspector |
-| `npm run test:report` | Open last HTML report |
-| `npm run mcp:inspect` | Start Playwright MCP |
-| `npm run lint:types` | TypeScript check |
-
----
-
-## License
-
-MIT

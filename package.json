@@ -11,6 +11,8 @@
     "test:negative": "playwright test --grep @negative",
     "test:edge": "playwright test --grep @edge",
     "test:performance": "playwright test --grep @performance",
+    "test:e2e": "playwright test --grep @e2e",
+    "test:intercept": "playwright test --grep @intercept",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "test:report": "playwright show-report",
@@ -27,7 +29,6 @@
     "mcp"
   ],
   "author": "",
-  "license": "MIT",
   "devDependencies": {
     "@playwright/mcp": "^0.0.47",
     "@playwright/test": "^1.54.2",
