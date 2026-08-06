@@ -63,8 +63,41 @@ export const mockArticlesFeed = {
   articlesCount: 1,
 };
 
+export const mockArticleDetail = {
+  article: {
+    ...mockArticlesFeed.articles[0],
+    body: '## Mocked detail\n\nIntercepted single-article payload.',
+  },
+};
+
+export const mockAuthErrors = {
+  unauthorized: {
+    errors: { 'email or password': ['is invalid'] },
+  },
+  server: {
+    errors: { server: ['internal server error'] },
+  },
+  notFound: {
+    errors: { article: ['not found'] },
+  },
+};
+
 export const mockTags = {
   tags: ['mock', 'playwright', 'typescript', 'api', 'ui'],
+};
+
+export const mockEmptyTags = {
+  tags: [] as string[],
+};
+
+export const mockLoginSuccess = {
+  user: {
+    email: 'intercepted@example.com',
+    token: 'token_intercepted_for_ui_tests',
+    username: 'intercepted_user',
+    bio: 'Mocked via route intercept',
+    image: null,
+  },
 };
 
 export const performanceBudgets = {

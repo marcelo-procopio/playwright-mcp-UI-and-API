@@ -1,13 +1,13 @@
 import { test as base, expect } from '@playwright/test';
-import { ApiClient } from '../api/clients/ApiClient';
+import { ApiClient } from '../api/ApiClient';
 import type { User } from '../api/types';
-import { HomePage } from '../pages/home/HomePage';
-import { LoginPage } from '../pages/login/LoginPage';
-import { RegisterPage } from '../pages/register/RegisterPage';
-import { ArticlePage } from '../pages/article/ArticlePage';
-import { EditorPage } from '../pages/editor/EditorPage';
-import { ProfilePage } from '../pages/profile/ProfilePage';
-import { SettingsPage } from '../pages/settings/SettingsPage';
+import { HomePage } from '../pages/HomePage';
+import { LoginPage } from '../pages/LoginPage';
+import { RegisterPage } from '../pages/RegisterPage';
+import { ArticlePage } from '../pages/ArticlePage';
+import { EditorPage } from '../pages/EditorPage';
+import { ProfilePage } from '../pages/ProfilePage';
+import { SettingsPage } from '../pages/SettingsPage';
 import { uniqueEmail, uniqueSuffix } from '../helpers/utils';
 
 type Pages = {
